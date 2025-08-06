@@ -1,0 +1,94 @@
+https://onlinegdb.com/xfNKuYwCO
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+#include <time.h>
+#include <unistd.h>
+#include <math.h>
+
+#define TAM 18
+
+struct acao {
+	char nome [TAM];
+	int id;
+	float valor;
+	int valordescanco;
+};
+
+void InicializarValores(struct acao a[],char* nome[]) {
+	for (int i = 0; i < TAM; i++) {
+		strcpy(a[i].nome, nome[i]);
+		a[i].id = i;
+		a[i].valor = 10 * (i + 1) + a[i].id - 1;
+		a[i].valordescanco = 10 * (i + 1) + a[i].id - 1;
+	}
+}
+
+float GeraVariaC'C#oComSinal(struct acao* a) {
+	float x;
+	int tipo = rand() % 10;
+
+	// Gera variação com base no tipo
+	if(tipo <=6) {
+		x = 0.01 + ((float)rand() / RAND_MAX) * (5.00 - 0.01);
+	} else if (tipo >6 || tipo <=9) {
+		x = 5.00 + ((float)rand() / RAND_MAX) * (50.00 - 5.00);
+	} else {
+		x = 50.00 + ((float)rand() / RAND_MAX) * (100.00 - 50.00);
+	}
+
+	x = roundf(x * 100) / 100;  // garante 2 casas decimais
+
+	// Sorteia o sinal com base na tendência
+	int sinal = rand() % 8;
+	if (a->valor < a->valordescanco)
+		return (sinal <= 3) ? x : -x;
+	else if (a->valor > a->valordescanco)
+		return (sinal <= 3) ? -x : x;
+	else
+		return (rand() % 2 == 0) ? -x : x;
+}
+
+void DefineValor(struct acao a[], float variacoes[]) {
+	for (int i = 0; i < TAM; i++) {
+		a[i].valor += a[i].valor * (variacoes[i] / 100);
+		if (a[i].valor < 1.0f)
+			a[i].valor = 1.0f;
+	}
+}
+
+int main()
+{
+	char* nome[TAM] = {"cereal", "chococlate", "manteiga", "acucar", "castanha", "sal", "baunilha", "ovo", "canela","creme","geleia","chocolate branco","mel","cookies","receitas","filiais","publicitarios","voce"};
+	char* cabecalho[] = {"id","nome","valor","variacao","Banco Generico"};
+	int random, PlusNegative;
+	float x,y,variacoes[TAM];;
+	bool Variacao;
+	struct acao a[TAM];
+
+	srand(time(NULL));
+
+	InicializarValores(a,nome);
+
+	while(true) {
+		for (int i = 0; i < TAM; i++) {
+			variacoes[i] = GeraVariaC'C#oComSinal(&a[i]);  // gera variação individual com sinal
+		}
+		DefineValor(a, variacoes);
+
+		printf("-%-9s-\n",cabecalho[4]);
+		printf("AC'C5es atualizam a cada 10 segundos\n");
+		printf("%-3s | %-20s | %-11s | %-9s |\n",cabecalho[0],cabecalho[1],cabecalho[2],cabecalho[3]);
+
+		for(int i=0; i<TAM; i++) {
+			printf("%-3d | %-20s | R$:%8.2f | %+8.2f%% |\n",
+			       a[i].id, a[i].nome, a[i].valor, variacoes[i]);
+		}
+		sleep(10);
+		system("clear");
+	}
+
+	return 0;
+}
